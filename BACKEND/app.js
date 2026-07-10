@@ -1,0 +1,12 @@
+const express=require("express");
+const app=express();
+const cors=require("cors");
+const corr=cors();
+app.use(express.json());
+app.use(corr);
+app.use("/api/products",require("./routes/productroutes"));
+app.use("/api/carts",require("./routes/cartroutes"));
+app.use("/api/auth",require("./routes/authroutes"));
+app.use("/api/orders",require("./routes/orderroutes"));
+app.use("/api/ai",require("./routes/airoutes"));
+module.exports=app;

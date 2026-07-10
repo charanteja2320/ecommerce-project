@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ecommerce website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="navlogo">
+                <div class="logo">  
+                </div>
+            </div>
+            <div class="nav-address">
+                <p>welcome to</p>
+                <div class="locationlogo">
+                <img src="images/download.png"> </img>
+                <p> india </p>
+                </div>
+            </div>
+            <div class="navsearch">
+                <select class="search-all">
+                    <option> all </option>
+                </select>
+                <input  class="searchinput" placeholder="search here ">
+                <div class="searchlogo">
+                    <img src="images/searchlogo.png"> </img>
+                </div>
+            </div>
+            <a  href="login.html" class="signin">
+                <p><span> sign in</span></p>
+                <p class="acclog">  accounts and login</p>
+           </a>
+           <a href="orders.html">
+             <div class="nav-return">
+                <p><span> returns </span></p>
+                <p class="acclog"> and orders</p>
+            </div>
+            </a>
+            <a href="cart.html" class="cartlogo">
+                <p>cart</p>
+            </a>
+        </div>
+        <div class="secnavbar">
+            <div class="optionall">
+                <img src="images/meu.png">
+                <p> all</p>
+            </div>
+            <div class="middle">
+            <h1> try AI MODE</h1>
+            <button id="aimode" onclick="ai()">try now</button>
+        </div>
+        <div class="moreinfo">
+            <p> more information </p>
+            </div>
+        </div>
+        
+    </header>
+    <div class="searchproducts"></div>
+    <div class="hero">
+        <div class="heromsg">
+            <p> amazon welcomes you here </p>
+        </div>
+    </div>
+     <h1> explore big deals!</h1>
+    <div class="shopitems">
+        <div class="box">
+            <div class="box1img" style="background-image: url('images/iphone.jpg')"></div>
+            <div class="buttons">
+                <button id="product1" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=1">
+            <button> shop now</button>
+                 </a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="watchimg" style="background-image: url('images/watch.jpg')"></div>
+            <div class="buttons">
+            <button id="2" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=2">
+            <button> shop now</button>
+                 </a>
+            </div>
+        </div>
+        <div class="box">
+        <div class="dryerimg" style="background-image: url('images/dryer.jpg')"></div>
+            <div class="buttons">
+            <button id="3" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=3">
+            <button> shop now</button>
+                 </a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="tvimg" style="background-image: url('images/tv.jpg')"></div>
+            <div class="buttons">
+           <button id="4" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=4">
+            <button> shop now</button>
+                 </a>
+            </div>
+        </div>
+        <div class="box">
+            <div class="shoeimg" style="background-image: url('images/shoe.jpg')"></div>
+            <div class="buttons">
+            <button id="5" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=5">
+            <button> shop now</button>
+                 </a>
+            </div>
+
+        </div>
+        <div class="box">
+            <div class="fanimg" style="background-image: url('images/fan.jpg')"></div>
+            <div class="buttons">
+            <button id="6" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=6">
+            <button> shop now</button>
+                 </a>
+            </div>
+
+        </div>
+        <div class="box">
+            <div class="earbudsimg" style="background-image: url('images/ear\ buds.jpg')"></div>
+            <div class="buttons">
+           <button id="7" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=7">
+            <button> shop now</button>
+                 </a>
+            </div>
+
+        </div>
+        <div class="box">
+            <div class="batimg" style="background-image: url('images/bat.jpg')"></div>
+            <div class="buttons">
+            <button id="8" onclick="cart()">🛒 Add To Cart</button>
+                <a href="product.html?id=8">
+            <button> shop now</button>
+                 </a>
+            </div>
+
+        </div>
+    </div>
+    <footer>
+
+    <div class="footer-content">
+
+        <p>© 2026 Amazon Clone</p>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="product.html">Products</a>
+            <a href="login.html">Login</a>
+        </div>
+
+    </div>
+
+</footer>
+<script src="products.js"></script>
+<script src="frontapp.js"></script>
+<script src="ai.js"></script>
+    
+</body>
+</html>
