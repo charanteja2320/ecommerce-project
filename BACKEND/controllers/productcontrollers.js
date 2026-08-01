@@ -23,4 +23,15 @@ const getproductbyid=async(req,res)=>{
         });
     }
 };
-module.exports={getproducts,getproductbyid};
+const getproductsbycateg=async(req,res)=>{
+    try{
+        const results=await Product.getproductsbycateg(req.params.category);
+        res.json(results);
+    }
+    catch(err){
+        res.status(500).json({
+            message:err.message
+        })
+    }
+}
+module.exports={getproducts,getproductbyid,getproductsbycateg};

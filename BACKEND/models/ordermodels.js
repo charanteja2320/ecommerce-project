@@ -71,5 +71,18 @@ const checkout = async(userid)=>{
     );
 
 }
+async function getorders(id){
+    const [rows]=await db.query(
+    `SELECT p.*,o.quantity,o.order_date
+     FROM orders o
+     JOIN products p
+     ON o.pid=p.pid
+     WHERE o.userid=?
+     ORDER BY o.order_date DESC`,[id]
+    );
 
-module.exports={checkout};
+    return rows;
+}
+
+
+module.exports={checkout,getorders};

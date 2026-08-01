@@ -380,3 +380,41 @@ button{
     color:red;
     font-weight:bold;
 }
+.pcard{
+    display:flex;
+    margin:1.5rem;
+}
+.content{
+    width:50%;
+    background-color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+.catimg{
+    width:50%;
+    height:50%;
+}
+#c{
+    width:60%;
+    height:60%;
+}
+.productsnav{
+    display: flex;
+    justify-content: center;
+    background-color:orange;
+    height:5vh;
+    align-items: center;
+}
+#student{
+    display: flex;
+    justify-content: center;
+    width:10%;
+    margin-top: 1rem;
+    background-color: yellow;
+}
+.categories{
+    display: flex;
+    justify-content: center;
+
+}

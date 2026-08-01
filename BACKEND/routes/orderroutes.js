@@ -7,4 +7,5 @@ router.post(
     verifyToken,
     orderController.checkout
 );
+router.get("/",verifyToken,orderController.getorders);
 module.exports=router;

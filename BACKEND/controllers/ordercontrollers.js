@@ -27,5 +27,10 @@ const checkout = async (req,res)=>{
     }
 
 }
+async function getorders(req,res){
+    const id=req.user.id;
+    const orders=await orderModel.getorders(id);
+    res.json(orders);
+}
 
-module.exports={checkout};
+module.exports={checkout,getorders};

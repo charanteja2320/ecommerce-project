@@ -9,6 +9,11 @@ const loadorders=async()=>{
       });
       const carts=await results.json();
       orderpage.innerHTML="";
+      if(carts.length==0){
+        
+         orderpage.innerHTML=`<h3 class='noordersmsg'> NO ORDERS TO CHECKOUT YET</h3>
+                               <a href="orderhistory.html" id="orderhistorytag">view order history </a>`;
+      }
       carts.forEach(element => {
         orderpage.innerHTML+=`<div class="orderbox">
         <div class="orderimage">
