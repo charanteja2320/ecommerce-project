@@ -1,7 +1,10 @@
 const Product=require('../models/productmodels');
 const getproducts=async(req,res)=>{
     try{
-        const results=await Product.getallproducts();
+        const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+        const offset = (page - 1) * limit;
+        const results=await Product.getallproducts(limit,offset);
         res.json(results);
     }
     catch(error){

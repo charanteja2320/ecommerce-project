@@ -1,3 +1,4 @@
+
 const Groq = require("groq-sdk");
 const aiModel = require("../models/productmodels");
 
@@ -5,10 +6,16 @@ const groq = new Groq({
     apiKey: process.env.AI_API_KEY
 });
 
-const chat = async (req, res) => {
+const chat = async (req, res,next) => {
     try {
-
+        console.log("Request body:", req.body);
         const question = req.body.question;
+
+        if (!question) {
+            return res.status(400).json({
+                message: "Question is required"
+            });
+        }
 
         const products = await aiModel.getallproducts();
 
@@ -26,8 +33,7 @@ Description: ${p.descr}
         });
 
         const response = await groq.chat.completions.create({
-
-            model: "llama-3.3-70b-versatile",
+            model: "openai/gpt-oss-20b",
 
             messages: [
                 {
@@ -51,7 +57,6 @@ ${productList}
                     content: question
                 }
             ]
-
         });
 
         res.status(200).json({
@@ -60,13 +65,7 @@ ${productList}
 
     }
     catch (err) {
-
-        console.log(err);
-
-        res.status(500).json({
-            message: "AI Error"
-        });
-
+        next(err);
     }
 };
 

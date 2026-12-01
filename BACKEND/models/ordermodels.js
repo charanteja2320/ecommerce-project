@@ -1,8 +1,10 @@
 const db = require("../DB/db");
 
 const checkout = async(userid)=>{
+    let connection=await db.getConnection();
+    await connection.beginTransaction();
 
-    const [cart] = await db.query(
+    try{const [cart] = await connection.query(
 
     `SELECT
 
@@ -30,7 +32,7 @@ const checkout = async(userid)=>{
 
         item.quantity * item.price;
 
-        await db.query(
+        await connection.query(
 
         `INSERT INTO orders(
 
@@ -62,27 +64,23 @@ const checkout = async(userid)=>{
 
     }
 
-    await db.query(
+    await connection.query(
 
     "DELETE FROM carts WHERE userid=?",
 
     [userid]
 
     );
-
+    await connection.commit();
 }
-async function getorders(id){
-    const [rows]=await db.query(
-    `SELECT p.*,o.quantity,o.order_date
-     FROM orders o
-     JOIN products p
-     ON o.pid=p.pid
-     WHERE o.userid=?
-     ORDER BY o.order_date DESC`,[id]
-    );
-
-    return rows;
+catch(error){
+    await connection.rollback();
+    throw error;
+}
+finally{
+    connection.release();
 }
 
+}
 
-module.exports={checkout,getorders};
+module.exports={checkout};

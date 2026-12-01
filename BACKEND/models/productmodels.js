@@ -1,6 +1,6 @@
 const db=require("../DB/db");
-const getallproducts=async()=>{
-    const [products]=await db.query("SELECT * FROM products");
+const getallproducts=async(limit,offset)=>{
+    const [products]=await db.query("SELECT * FROM products LIMIT? OFFSET?",[limit,offset]);
     return products;
 };
 const getproductsbyid=async(id)=>{

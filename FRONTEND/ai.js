@@ -5,6 +5,10 @@ const ai=()=>{
 }
 
 aibtn.addEventListener("click", async () => {
+    if(aisearch.value==""){
+        document.querySelector("#aianswer").innerHTML=`<p id="xe">"WELCOME TO AI MODE" </p>`;
+    }
+    console.log(aisearch.value);
 
     const result = await fetch("http://localhost:3000/api/ai/chat", {
 
