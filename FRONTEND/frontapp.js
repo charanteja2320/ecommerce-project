@@ -48,8 +48,10 @@ productbyid(id);
       document.querySelector(".searchproducts").innerHTML="";
       return;
      }
-     const prod=await fetch("http://localhost:3000/api/products");
-     const p=await prod.json();
+     const result=await fetch("http://localhost:3000/api/products?page=1&limit=10");
+     const data=await result.json();
+     const products=data.data;
+     const p=products;
     let filterporducts=p.filter(p=>p.product_name.toLowerCase().includes(searchvalue));
     display(filterporducts);
 
